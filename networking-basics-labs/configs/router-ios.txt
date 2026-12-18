@@ -1,0 +1,20 @@
+! R1 example for a disposable Packet Tracer simulation only
+! Verify interface names with show ip interface brief.
+enable
+configure terminal
+hostname R1
+interface gigabitEthernet0/0
+ description LAN-A
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+ exit
+interface gigabitEthernet0/1
+ description LAN-B
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+ exit
+end
+show ip interface brief
+show ip route
+! Both networks should appear as directly connected once interfaces are up.
+! Save the simulation under a new filename after connectivity is verified.
